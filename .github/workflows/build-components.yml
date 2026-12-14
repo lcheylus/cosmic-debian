@@ -17,22 +17,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # TODO: check if inputs.version is a valid tag for COSMIC Peoch repository
   validate-version:
     name: Validate COSMIC version
     runs-on: ubuntu-latest
     steps:
-      - name: Validate COSMIC version format
-        run: |
-          VERSION="${INPUTS_VERSION}"
-          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Error: Version must be in format 1.2.3"
-            exit 1
-          else
-            echo "Build COSMIC version Epoch ${INPUTS_VERSION}"
-          fi
+      - name: Validate COSMIC tag
         env:
           INPUTS_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "${INPUTS_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: '${INPUTS_VERSION}' is not a valid format a.b.c (int)."
+            exit 1
+          else
+            # Check if inputs.version is a valid tag for COSMIC Epoch repository
+            sudo apt install -y jq curl
+            # Get tags from COSMIC Epoch repository
+            TAGS=$(curl -sL -H "Accept: application/vnd.github+json" \
+                    -H "X-GitHub-Api-Version: 2026-03-10" \
+                    https://api.github.com/repos/pop-os/cosmic-epoch/tags |
+                    jq -r .[].name)
+            if printf '%s\n' "${TAGS}" | grep -Fxq "epoch-${INPUTS_VERSION}"; then
+              echo "Build COSMIC version Epoch ${INPUTS_VERSION}"
+            else
+              echo "ERROR: 'epoch-${INPUTS_VERSION}' is not a valid tag in COSMIC Epoch repository (https://github.com/pop-os/cosmic-epoch/tags)"
+              exit 1
+            fi
+          fi
 
   build:
     needs: validate-version
@@ -214,7 +224,7 @@ jobs:
           retention-days: 1
           archive: false
 
-          # Special case for cosmic-greeter component: 2 packages built
+      # Special case for cosmic-greeter component: 2 packages built
       - name: Upload cosmic-greeter-daemon
         if: ${{ matrix.component == 'cosmic-greeter' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
