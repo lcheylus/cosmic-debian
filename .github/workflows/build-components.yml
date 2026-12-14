@@ -130,6 +130,11 @@ jobs:
           docker-image: debian:testing
           extra-build-deps: ca-certificates devscripts dpkg-dev libdistro-info-perl  # needed for dch and dpkg-parsechangelog tools
           setup-hook: |
+            # Special case for cosmic-bg => rewrite debian/control file
+            # to remove mold (unavailable for Debian testing)
+            if grep -q -E "Source: cosmic-bg$" debian/control; then
+              sed -i '/mold,/d' debian/control
+            fi
             # Special case for cosmic-osd => rewrite debian/control file to remove
             # unecessary "Depends" on cosmic-randr
             if grep -q "cosmic-osd" Cargo.toml; then
