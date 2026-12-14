@@ -123,3 +123,15 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           archive: false
+
+  summary:
+    needs: build-apps
+    name: Add summary
+    env:
+      VERSION: ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate summary
+        run: |
+          echo "## Manual build of COSMIC Apps on Debian testing" >> $GITHUB_STEP_SUMMARY
+          echo "Build for [COSMIC Apps release Epoch ${VERSION}](https://github.com/pop-os/cosmic-epoch/releases/tag/epoch-${VERSION})" >> $GITHUB_STEP_SUMMARY
