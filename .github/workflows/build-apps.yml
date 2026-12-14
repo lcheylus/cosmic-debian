@@ -126,7 +126,7 @@ jobs:
 
   summary:
     needs: build-apps
-    name: Add summary
+    name: Build apps
     env:
       VERSION: ${{ inputs.version }}
     runs-on: ubuntu-latest

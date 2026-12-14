@@ -236,7 +236,7 @@ jobs:
 
   summary:
     needs: build
-    name: Add summary
+    name: Build components
     env:
       VERSION: ${{ inputs.version }}
     runs-on: ubuntu-latest
