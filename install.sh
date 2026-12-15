@@ -83,7 +83,24 @@ apt install -y accountsservice acpid adduser apt-config-icons apt-config-icons-h
 echo
 echo "[*] Install COSMIC depends from directory ${depends_dir}"
 cd "${depends_dir}"
-dpkg -i ./*.deb
+
+# Skip install of cosmic-theme-bundles package (needs cosmic-icons installed)
+for f in $(ls *.deb); do
+	case "$f" in
+		cosmic-theme-bundles*)
+			continue
+			;;
+		*)
+			dpkg -i "$f"
+			;;
+	esac
+done
+
+cd "${tmp_dir}"
+dpkg -i ./cosmic-icons*.deb
+
+cd "${depends_dir}"
+dpkg -i ./cosmic-theme-bundles*.deb
 
 echo
 echo "[*] Install COSMIC components from directory ${tmp_dir}"
