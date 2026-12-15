@@ -15,17 +15,19 @@ jobs:
     strategy:
       matrix:
         include:
-          - {name: adw-gtk3, repo: adw-gtk3, version: 5.3.0-0pop1 }
-          - {name: appstream-data-pop, repo: appstream-data, version: 0.0.3 }
-          - {name: pop-icon-theme, repo: icon-theme, version: 3.5.1 }
-          - {name: pop-fonts, repo: fonts, version: 1.0.3 }
-          - {name: pop-sound-theme, repo: gtk-theme, version: 5.5.1 }
+          - {name: adw-gtk3, repo: adw-gtk3, version: 5.3.0-0pop1, arch: all, lfs: false }
+          - {name: appstream-data-pop, repo: appstream-data, version: 0.0.3, arch: all, lfs: false }
+          - {name: pop-icon-theme, repo: icon-theme, version: 3.5.1, arch: all, lfs: false }
+          - {name: pop-fonts, repo: fonts, version: 1.0.3, arch: all, lfs: false }
+          - {name: pop-sound-theme, repo: gtk-theme, version: 5.5.1, arch: all, lfs: false }
+          - {name: cosmic-theme-bundles, repo: cosmic-theme-bundles, version: 1.0.0, arch: amd64, lfs: true }
 
     steps:
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
         with:
           repository: 'pop-os/${{ matrix.repo }}'
+          lfs: ${{ matrix.lfs }}
           persist-credentials: false
 
       - name: Build package
@@ -57,17 +59,17 @@ jobs:
             echo "::endgroup::"
           else
             echo "::group::Get infos for ${{ matrix.name }} package"
-            dpkg --info debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+            dpkg --info debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
             echo "::endgroup::"
             echo "::group::Get contents for ${{ matrix.name }} package"
-            dpkg --contents debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+            dpkg --contents debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
             echo "::endgroup::"
           fi
 
       - name: Upload package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          path: debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+          path: debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
           if-no-files-found: error
           retention-days: 7
           archive: false
