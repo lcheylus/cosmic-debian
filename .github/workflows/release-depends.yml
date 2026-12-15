@@ -15,17 +15,19 @@ jobs:
     strategy:
       matrix:
         include:
-          - {name: adw-gtk3, repo: adw-gtk3, version: 5.3.0-0pop1 }
-          - {name: appstream-data-pop, repo: appstream-data, version: 0.0.3 }
-          - {name: pop-icon-theme, repo: icon-theme, version: 3.5.1 }
-          - {name: pop-fonts, repo: fonts, version: 1.0.3 }
-          - {name: pop-sound-theme, repo: gtk-theme, version: 5.5.1 }
+          - {name: adw-gtk3, repo: adw-gtk3, version: 5.3.0-0pop1, arch: all, lfs: false }
+          - {name: appstream-data-pop, repo: appstream-data, version: 0.0.3, arch: all, lfs: false }
+          - {name: pop-icon-theme, repo: icon-theme, version: 3.5.1, arch: all, lfs: false }
+          - {name: pop-fonts, repo: fonts, version: 1.0.3, arch: all, lfs: false }
+          - {name: pop-sound-theme, repo: gtk-theme, version: 5.5.1, arch: all, lfs: false }
+          - {name: cosmic-theme-bundles, repo: cosmic-theme-bundles, version: 1.0.0, arch: amd64, lfs: true }
 
     steps:
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
         with:
           repository: 'pop-os/${{ matrix.repo }}'
+          lfs: ${{ matrix.lfs }}
           persist-credentials: false
 
       - name: Build package
@@ -57,17 +59,17 @@ jobs:
             echo "::endgroup::"
           else
             echo "::group::Get infos for ${{ matrix.name }} package"
-            dpkg --info debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+            dpkg --info debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
             echo "::endgroup::"
             echo "::group::Get contents for ${{ matrix.name }} package"
-            dpkg --contents debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+            dpkg --contents debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
             echo "::endgroup::"
           fi
 
       - name: Upload package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          path: debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_all.deb
+          path: debian/artifacts/${{ matrix.name }}_${{ matrix.version }}_${{ matrix.arch }}.deb
           if-no-files-found: error
           retention-days: 7
           archive: false
@@ -109,8 +111,8 @@ jobs:
         run: |
           ls -l *.deb
           count=$(find . -maxdepth 1 -type f -name '*.deb' | wc -l)
-          if [ "$count" -ne 7 ]; then
-            echo "ERROR: Expected 7 .deb files, found $count"
+          if [ "$count" -ne 8 ]; then
+            echo "ERROR: Expected 8 .deb files, found $count"
             exit 1
           fi
 
@@ -125,6 +127,7 @@ jobs:
           echo "pop-fonts=$(find . -type f -name 'pop-fonts*.deb' | cut -d"_" -f2)" >> "$GITHUB_OUTPUT"
           echo "pop-icon=$(find . -type f -name 'pop-icon*.deb' | cut -d"_" -f2)" >> "$GITHUB_OUTPUT"
           echo "pop-sound=$(find . -type f -name 'pop-sound*.deb' | cut -d"_" -f2)" >> "$GITHUB_OUTPUT"
+          echo "cosmic-theme-bundles=$(find . -type f -name 'cosmic-theme-bundles*.deb' | cut -d"_" -f2)" >> "$GITHUB_OUTPUT"
 
           echo "Contents of GITHUB_OUTPUT:"
           cat "$GITHUB_OUTPUT"
@@ -145,13 +148,14 @@ jobs:
           make_latest: false
           name: "COSMIC depends - ${{ steps.date.outputs.value }}"
           body: |
-            Debian packages needed by COSMIC components and apps, not available in official Debian testing packages.
+            Debian packages needed by COSMIC components and apps, not available as official Debian testing packages.
 
             - [adw-gtk3](https://github.com/pop-os/adw-gtk3): unofficial GTK3 port of libadwaita (version ${{ steps.version.outputs.adw-gtk3 }})
             - [appstream-data-pop*](https://github.com/pop-os/appstream-data): additional appstream data for Pop!_OS (version ${{ steps.version.outputs.appstream-data }})
             - [pop-fonts](https://github.com/pop-os/fonts): fonts for System76/COSMIC (version ${{ steps.version.outputs.pop-fonts }})
             - [pop-icon-theme](https://github.com/pop-os/icon-theme): standard icons for Pop!_OS (version ${{ steps.version.outputs.pop-icon }})
             - [pop-sound-theme](https://github.com/pop-os/gtk-theme/): sound themes for Pop!_OS (version ${{ steps.version.outputs.pop-sound }})
+            - [cosmic-theme-bundles](https://github.com/pop-os/cosmic-theme-bundles): Cosmic Theme Bundles (version ${{ steps.version.outputs.cosmic-theme-bundles}})
 
       - name: Generate summary
         run: |
