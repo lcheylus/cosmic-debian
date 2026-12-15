@@ -15,7 +15,7 @@ INSTALL_APPS="${INSTALL_APPS:-1}"
 KEEP="${KEEP:-0}"
 
 # Git tag for "COSMIC depends" release
-DEPENDS_TAG="depends-20260808"
+DEPENDS_TAG="depends-20261215"
 
 # COSMIC applications
 APPS="cosmic-edit cosmic-files cosmic-monitor cosmic-player cosmic-store cosmic-term cosmic-viewer"
@@ -74,7 +74,7 @@ sha256sum --quiet -c SHA256SUMS
 echo
 echo "[*] Install Debian packages needed as Depends by COSMIC components/apps"
 apt install -y accountsservice acpid adduser apt-config-icons apt-config-icons-hidpi \
-	apt-config-icons-large apt-config-icons-large-hidpi dbus fd-find fonts-open-sans \
+	apt-config-icons-large apt-config-icons-large-hidpi dbus fd-find fonts-noto-mono fonts-open-sans \
 	gettext gnome-keyring iso-codes libegl1 libsecret-1-0 libwayland-server0 \
 	network-manager-applet network-manager-openvpn network-manager-openvpn-gnome \
 	pulseaudio-utils qalc switcheroo-control xkb-data xwayland \
