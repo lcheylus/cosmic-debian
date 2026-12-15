@@ -1,3 +1,9 @@
+xdg-desktop-portal-cosmic (1.12.0) testing; urgency=medium
+
+  * new version for upstream release COSMIC epoch-1.12.0
+
+ -- Laurent Cheylus <foxy@free.fr>  Tue, 15 Dec 2026 14:48:01 +0000
+
 xdg-desktop-portal-cosmic (1.11.0) testing; urgency=medium
 
   * new version for upstream release COSMIC epoch-1.11.0
