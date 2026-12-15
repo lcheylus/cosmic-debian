@@ -202,10 +202,11 @@ component needs `pop-icon-theme` package built from [icon-theme repository](http
 List of additional packages: "Depends" to install COSMIC components/apps not
 available as official Debian packages.
 
-| Package                                                        | Description                     | Needed by              |
-|----------------------------------------------------------------|---------------------------------|------------------------|
-| [adw-gtk3](https://github.com/pop-os/adw-gtk3)                 | libadwaita theme ported to GTK3 | cosmic-settings-daemon |
-| [appstream-data-pop](https://github.com/pop-os/appstream-data) | AppStream data for Pop!_OS      | cosmic-initial-setup<br>cosmic-osk<br>cosmic-store |
-| [pop-fonts](https://github.com/pop-os/fonts)                   | Pop fonts                       | cosmic-session         |
-| [pop-icon-theme](https://github.com/pop-os/icon-theme)         | Pop icons                       | cosmic-icons           |
-| [pop-sound-theme](https://github.com/pop-os/gtk-theme/)        | Pop sound theme                 | cosmic-settings-daemon |
+| Package                                                                | Description                     | Needed by              |
+|------------------------------------------------------------------------|---------------------------------|------------------------|
+| [adw-gtk3](https://github.com/pop-os/adw-gtk3)                         | libadwaita theme ported to GTK3 | cosmic-settings-daemon |
+| [appstream-data-pop](https://github.com/pop-os/appstream-data)         | AppStream data for Pop!_OS      | cosmic-initial-setup<br>cosmic-osk<br>cosmic-store |
+| [pop-fonts](https://github.com/pop-os/fonts)                           | Pop fonts                       | cosmic-session         |
+| [pop-icon-theme](https://github.com/pop-os/icon-theme)                 | Pop icons                       | cosmic-icons           |
+| [pop-sound-theme](https://github.com/pop-os/gtk-theme/)                | Pop sound theme                 | cosmic-settings-daemon |
+| [cosmic-theme-bundles](https://github.com/pop-os/cosmic-theme-bundles) | COSMIC Themes Bundles<br>Added for release [COSMIC Epoch 1.12.0](https://github.com/pop-os/cosmic-epoch/releases/tag/epoch-1.12.0) | cosmic-settings        |
