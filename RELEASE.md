@@ -1,10 +1,9 @@
 # How to publish a new Release
 
-To publish a new release corresponding to a COSMIC Epoch release:
+To publish a new release corresponding to a [COSMIC Epoch release](https://github.com/pop-os/cosmic-epoch/releases):
 
-- update `VERSION` variable in **Build COSMIC apps** and **Build COSMIC
-components** workflows and commit them
-- run manually these both workflows
+- run **Build COSMIC apps** and **Build COSMIC components** workflows with input
+version corresponding to a new COSMIC Epoch release (tag = `epoch-<a.b.c>`)
 - if everything is OK, create a new tag `a.b.c` corresponding to the COSMIC
 Epoch release `epoch-a.b.c`
 - push tag via `git push --tags` command
