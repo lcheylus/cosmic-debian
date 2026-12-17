@@ -97,8 +97,15 @@ Install this repository with the following commands:
 # Add the repository signing key (ASCII format)
 $ sudo curl -sfLo /etc/apt/keyrings/cosmic-debian-keyring.asc https://lcheylus.github.io/cosmic-debian/gpg.key
 
-# Add the repository to sources (old format, one line)
-$ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/cosmic-debian-keyring.asc] https://lcheylus.github.io/cosmic-debian/ forky main" | sudo tee /etc/apt/sources.list.d/cosmic-debian.list
+# Add the repository to sources (deb822 format)
+$ sudo tee /etc/apt/sources.list.d/cosmic-debian.sources <<'EOF'
+Types: deb
+URIs: https://lcheylus.github.io/cosmic-debian/
+Suites: forky
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/cosmic-debian-keyring.asc
+EOF
 ```
 
 then update your local APT caches with `sudo apt update` command.
