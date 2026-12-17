@@ -120,8 +120,12 @@ $ start-cosmic
 
 The `install.sh` script allows also to update a previous COSMIC installation to
 the latest release published in this repository. During its execution, it
-downloads the latest available version of Debian packages and install them via
+downloads the latest available version of Debian packages and install them with
 `dpkg` command.
+
+To update a previous install, please download the latest version of `install.sh`
+script before execution. This script is regularly updated with improvements and
+addition of new packages/dependencies.
 
 If you use the APT Repository, proceed as usual with `apt update && apt upgrade`
 commands.
