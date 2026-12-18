@@ -20,26 +20,14 @@ jobs:
     name: Validate tag for version
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout check_version script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          sparse-checkout: |
+            .github/scripts/check_version.sh
+          persist-credentials: false
       - name: Validate version
-        run: |
-          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "ERROR: Invalid tag '${VERSION}' for version"
-            exit 1
-          else
-            # Check if version is a valid tag for COSMIC Epoch repository
-            sudo apt install -y jq curl
-            # Get tags from COSMIC Epoch repository
-            TAGS=$(curl -sL -H "Accept: application/vnd.github+json" \
-                    -H "X-GitHub-Api-Version: 2026-03-10" \
-                    https://api.github.com/repos/pop-os/cosmic-epoch/tags |
-                    jq -r .[].name)
-            if printf '%s\n' "${TAGS}" | grep -Fxq "epoch-${VERSION}"; then
-              echo "Build COSMIC version Epoch ${VERSION}"
-            else
-              echo "ERROR: 'epoch-${VERSION}' is not a valid tag in COSMIC Epoch repository (https://github.com/pop-os/cosmic-epoch/tags)"
-              exit 1
-            fi
-          fi
+        run: .github/scripts/check_version.sh "${VERSION}"
 
   build:
     name: Build ${{ matrix.component }}
