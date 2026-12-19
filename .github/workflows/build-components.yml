@@ -64,8 +64,8 @@ jobs:
           - false
         include:
           # Special case for repository URL != component's name
-          - {component: cosmic-workspaces, repository: cosmic-workspaces-epoch }
-          - {component: pop-launcher, repository: launcher }
+          - {component: cosmic-workspaces, repository: cosmic-workspaces-epoch, arch: amd64, lfs: false }
+          - {component: pop-launcher, repository: launcher, arch: amd64, lfs: false }
           # Special case to use LFS for these components
           - {component: cosmic-greeter, arch: amd64, lfs: true }
           - {component: cosmic-initial-setup, arch: amd64, lfs: true }
