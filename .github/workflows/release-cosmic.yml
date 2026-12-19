@@ -52,14 +52,15 @@ jobs:
           - cosmic-session
           - cosmic-settings
           - cosmic-settings-daemon
-          - cosmic-workspaces
-          - pop-launcher
           - xdg-desktop-portal-cosmic
         arch:
           - amd64
         lfs:
           - false
         include:
+          # Special case for repository URL != component's name
+          - {component: cosmic-workspaces, repository: cosmic-workspaces-epoch, arch: amd64, lfs: false }
+          - {component: pop-launcher, repository: launcher, arch: amd64, lfs: false }
           # Special case to use LFS for these components
           - {component: cosmic-greeter, arch: amd64, lfs: true }
           - {component: cosmic-initial-setup, arch: amd64, lfs: true }
@@ -71,30 +72,12 @@ jobs:
         if: ${{ matrix.component != 'cosmic-workspaces' && matrix.component != 'pop-launcher' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
         with:
-          repository: pop-os/${{ matrix.component }}
+          repository: pop-os/${{ matrix.repository || matrix.component }}
           ref: epoch-${{ env.VERSION }}
           lfs: ${{ matrix.lfs }}
           persist-credentials: false
 
-      # Special case for cosmic-workspaces repository (repo = pop-os/cosmic-workspaces-epoch)
-      - name: Checkout sources for cosmic-workspaces
-        if: ${{ matrix.component == 'cosmic-workspaces' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
-        with:
-          repository: pop-os/cosmic-workspaces-epoch
-          ref: epoch-${{ env.VERSION }}
-          persist-credentials: false
-
-      # Special case for pop-launcher repository (repo = pop-os/launcher)
-      - name: Checkout sources for pop-launcher
-        if: ${{ matrix.component == 'pop-launcher' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
-        with:
-          repository: pop-os/launcher
-          ref: epoch-${{ env.VERSION }}
-          persist-credentials: false
-
-      - name: Checkout changelog for ${{ matrix.component }}
+      - name: Checkout changelog
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
         with:
           path: local-debian
@@ -103,7 +86,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Check changelog for ${{ matrix.component }}
+      - name: Check changelog
         run: |
           filename="local-debian/changelog/${{ matrix.component }}"
           if [ -r "$filename" ]; then
