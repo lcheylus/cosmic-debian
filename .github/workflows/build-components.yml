@@ -81,7 +81,7 @@ jobs:
           lfs: ${{ matrix.lfs }}
           persist-credentials: false
 
-      - name: Checkout changelog for ${{ matrix.component }}
+      - name: Checkout changelog
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #v7.0.1
         with:
           path: local-debian
@@ -90,7 +90,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Check changelog for ${{ matrix.component }}
+      - name: Check changelog
         run: |
           filename="local-debian/changelog/${{ matrix.component }}"
           if [ -r "$filename" ]; then
